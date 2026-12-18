@@ -205,7 +205,7 @@ details p { margin-top: 12px; color: var(--ink-soft); }
 .contact .btn-line:hover { background: #fff; color: #06C755; }
 
 footer { padding: 32px 0; font-size: 13px; color: var(--ink-soft); text-align: center; line-height: 1.9; }
-/* ── 成功案例 ── */
+/* ── 案例分享 ── */
 .cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 330px)); justify-content: center; gap: 24px; }   /* 案例少於三則時自動置中 */
 .case {
   background: #fff;
@@ -233,7 +233,24 @@ footer { padding: 32px 0; font-size: 13px; color: var(--ink-soft); text-align: c
   padding: 2px 12px;
   margin-bottom: 10px;
 }
+.case { display: flex; flex-direction: column; }
 .case h3 { font-size: 20px; color: var(--primary); }
+.case-summary { font-size: 15px; color: var(--ink-soft); margin-top: 8px; }
+.case .post-more { display: inline-block; margin-top: 14px; }
+
+/* ── 單則案例頁 ── */
+.case-meta { display: flex; align-items: center; gap: 12px; }
+.case-meta .tag {
+  font-size: 13px;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 2px 12px;
+}
+.case-figure { margin: 0 0 36px; }
+.case-figure img { width: 100%; border-radius: 14px; border: 1px solid var(--line); display: block; }
+.case-figure figcaption { font-size: 13px; color: var(--ink-soft); margin-top: 8px; text-align: center; }
+.case-lead { font-size: 18px; color: var(--ink-soft); margin-bottom: 32px; }
 .cases-note { text-align: center; font-size: 13px; color: var(--ink-soft); margin-top: 32px; }
 /* ── 手機選單按鈕 ── */
 .menu-toggle {

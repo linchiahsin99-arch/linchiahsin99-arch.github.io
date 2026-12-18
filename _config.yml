@@ -12,10 +12,19 @@ timezone: Asia/Taipei
 # 專欄文章的網址格式，例如 /articles/2026/11/first-consultation/
 permalink: /articles/:year/:month/:title/
 
-# 成功案例：只當作資料使用，不會產生獨立頁面
+# 案例分享：每則案例都有自己的頁面，網址例如 /cases/non-prosecution/
 collections:
   cases:
-    output: false
+    output: true
+    permalink: /cases/:title/
+
+# 預設版面：案例自動套用 case 版面
+defaults:
+  - scope:
+      path: ""
+      type: cases
+    values:
+      layout: case
 
 # 不要放到網站上的檔案
 exclude:

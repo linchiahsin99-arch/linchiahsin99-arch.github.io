@@ -122,15 +122,17 @@ layout: default
       <div class="cases">
         {% assign cases = site.cases | sort: 'date' | reverse %}
         {% for c in cases %}
-        <div class="case">
-          <a href="{{ c.image | relative_url }}" target="_blank">
-            <img src="{{ c.image | relative_url }}" alt="{{ c.title }}">
-          </a>
+        <!-- 有寫內文的案例：點卡片進入案例頁；沒有內文的：點卡片看原圖 -->
+        {% assign body = c.content | strip %}
+        <a class="case" href="{% if body != "" %}{{ c.url | relative_url }}{% else %}{{ c.image | relative_url }}{% endif %}"{% if body == "" %} target="_blank"{% endif %}>
+          <img src="{{ c.image | relative_url }}" alt="{{ c.title }}">
           <div class="case-body">
             <span class="tag">{{ c.tag }}</span>
             <h3>{{ c.title }}</h3>
+            {% if c.summary %}<p class="case-summary">{{ c.summary }}</p>{% endif %}
+            {% if body != "" %}<span class="post-more">閱讀案例 →</span>{% endif %}
           </div>
-        </div>
+        </a>
         {% endfor %}
       </div>
       <p class="cases-note">以上案例均已去識別化；個案結果因事實與證據不同而異，不代表其他案件的結果。</p>
