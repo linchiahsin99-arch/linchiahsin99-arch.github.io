@@ -40,9 +40,9 @@ content:
         label: 內文
         type: rich-text
 
-  # ── 成功案例 ──
+   # ── 案例分享 ──
   - name: cases
-    label: 成功案例
+    label: 案例分享
     type: collection
     path: _cases
     filename: "{year}-{month}-{day}-{fields.slug}.md"
@@ -56,7 +56,7 @@ content:
         label: 檔名代號
         type: string
         required: true
-        description: 只能用英文小寫、數字和連字號，例如 non-prosecution。只用來命名檔案，訪客看不到。
+        description: 只能用英文小寫、數字和連字號，例如 non-prosecution。會成為案例網址的一部分，發布後請不要再修改。
       - name: tag
         label: 案件類型
         type: select
@@ -73,3 +73,11 @@ content:
         type: date
         required: true
         description: 決定排列順序，日期越新排越前面。
+      - name: summary
+        label: 一句話摘要（選填）
+        type: text
+        description: 顯示在首頁的案例卡片上，建議 30 到 50 字。
+      - name: body
+        label: 案例內文（選填）
+        type: rich-text
+        description: 例如案件背景、處理方式、結果。有寫內文時，首頁卡片會出現「閱讀案例」連結；沒寫則維持只顯示圖片。
